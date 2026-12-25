@@ -24,7 +24,8 @@ code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:.85em}
 .seg button.on{background:var(--panel2);color:var(--accent)}
 .tablewrap{overflow-x:auto}
 td{vertical-align:top}
-.acts{display:flex;gap:4px;justify-content:flex-end;opacity:.75}
+
+.acts{display:grid;grid-template-columns:repeat(2,30px);gap:4px;justify-content:end;opacity:.75}
 tr:hover .acts{opacity:1}
 .acts button{width:30px;height:30px;padding:0;display:grid;place-items:center}
 .acts svg{width:15px;height:15px}

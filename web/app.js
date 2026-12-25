@@ -56,8 +56,8 @@
   function table(rows, showFile) {
     if (!rows.length) return '<p class="muted empty">No records.</p>';
     const pension = rows.some(x => x.record.pension);
-    return `<div class="tablewrap"><table><tr><th>ID</th><th>Name</th>${showFile ? '<th>File</th>' : ''}<th>Position</th><th>Age</th><th>Salary</th><th>Phone</th><th>Address</th>${pension ? '<th>Pension</th>' : ''}<th></th></tr>` +
-      rows.map(({ file, record: r }) => `<tr><td class="mono">${esc(r.id)}</td><td><strong>${esc(r.first)} ${esc(r.last)}</strong><div class="muted small mono">CNIC ${esc(r.cnic)}</div></td>${showFile ? `<td>${esc(E.LABELS[file])}</td>` : ''}<td>${E.isHead(r.position) ? '<span class="head">Head</span> ' : ''}${esc(human(r.position))}</td><td>${esc(r.age)}</td><td>${money(r.salary)}</td><td class="mono small">${esc(r.phone)}</td><td>${esc(human(r.address))}</td>${pension ? `<td>${r.pension ? money(r.pension) : ''}</td>` : ''}<td>${rowActions(file, r)}</td></tr>`).join('') + '</table></div>';
+    return `<div class="tablewrap"><table><tr><th>ID</th><th>Name</th>${showFile ? '<th>File</th>' : ''}<th>Position</th><th>Age</th><th>Salary</th><th>Contact</th>${pension ? '<th>Pension</th>' : ''}<th></th></tr>` +
+      rows.map(({ file, record: r }) => `<tr><td class="mono">${esc(r.id)}</td><td><strong>${esc(r.first)} ${esc(r.last)}</strong><div class="muted small mono">CNIC ${esc(r.cnic)}</div></td>${showFile ? `<td>${esc(E.LABELS[file])}</td>` : ''}<td>${E.isHead(r.position) ? '<span class="head">Head</span> ' : ''}${esc(human(r.position))}</td><td>${esc(r.age)}</td><td>${money(r.salary)}</td><td><span class="mono small">${esc(r.phone)}</span><div class="muted small">${esc(human(r.address))}</div></td>${pension ? `<td>${r.pension ? money(r.pension) : ''}</td>` : ''}<td>${rowActions(file, r)}</td></tr>`).join('') + '</table></div>';
   }
 
   function render() {
