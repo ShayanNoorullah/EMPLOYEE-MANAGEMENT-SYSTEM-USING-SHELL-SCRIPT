@@ -44,7 +44,14 @@
 
   function rowActions(f, r) {
     if (!E.DEPTS.includes(f)) return '';
-    return `<div class="acts"><button data-act="edit" data-id="${r.id}" title="Edit">Edit</button><button data-act="transfer" data-id="${r.id}">Transfer</button><button data-act="promote" data-id="${r.id}">Promote</button><button data-act="remove" data-id="${r.id}" class="danger">Remove</button></div>`;
+    const ic = {
+      edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/>',
+      transfer: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+      promote: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+      remove: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+    };
+    const btn = (act, label, extra = '') => `<button data-act="${act}" data-id="${r.id}" title="${label}" aria-label="${label}"${extra}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ic[act]}</svg></button>`;
+    return `<div class="acts">${btn('edit', 'Edit')}${btn('transfer', 'Transfer')}${btn('promote', 'Promote')}${btn('remove', 'Remove', ' class="danger"')}</div>`;
   }
   function table(rows, showFile) {
     if (!rows.length) return '<p class="muted empty">No records.</p>';
