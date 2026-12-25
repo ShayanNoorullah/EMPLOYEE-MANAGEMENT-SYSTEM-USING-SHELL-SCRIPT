@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee Records · Shell Script Edition · Shayan Noorullah</title>
+<meta name="description" content="Browser edition of a Bash employee management system: departments stored as flat text files, with hiring, transfers, promotions, retirements and the shell command behind every change.">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Employee Records</h1><p>A Bash employee management system, running in your browser. Each department is a plain text file.</p></div>
+    <div class="row">
+      <button id="addBtn" class="primary">Add employee</button>
+      <button id="resetBtn">Reset data</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="layout">
+    <aside class="card files">
+      <h2>Files</h2>
+      <div id="fileList"></div>
+    </aside>
+    <div class="card main">
+      <div class="row between tools">
+        <div><h2 id="fileTitle"></h2><div class="muted small" id="fileSub"></div></div>
+        <div class="row">
+          <input id="search" type="search" placeholder="Search by ID or name in every department" aria-label="Search records">
+          <div class="seg" role="tablist"><button data-view="table" class="on">Table</button><button data-view="raw">Raw file</button></div>
+        </div>
+      </div>
+      <div id="content"></div>
+    </div>
+  </section>
+
+  <section class="card term">
+    <div class="row between"><h2>Shell log</h2><span class="muted small">The command the original script runs for each change</span></div>
+    <pre id="log" aria-live="polite"></pre>
+  </section>
+
+  <details class="card help">
+    <summary>How the original script works</summary>
+    <p class="muted">The original is <code>osproject.sh</code>, a Bash script with Zenity dialogs. Every department is a space-separated text file (<code>finance.txt</code>, <code>marketing.txt</code> and so on), and records are changed with <code>grep</code>, <code>sed</code>, <code>awk</code> and appends. New employees get the lowest free five-digit ID across all files. Removing an employee moves the record to <code>fired.txt</code>. Promoting or transferring someone into a <code>Head-of-…</code> role retires the current head from <code>company.txt</code> into <code>retired.txt</code> with a pension, and the new head joins <code>company.txt</code>.</p>
+    <p class="muted">Changes here are saved in your browser only. Use Reset data to go back to the files in the repository.</p>
+  </details>
+
+  <footer class="foot"><span>Shayan Noorullah</span><a href="https://github.com/ShayanNoorullah/EMPLOYEE-MANAGEMENT-SYSTEM-USING-SHELL-SCRIPT">Source on GitHub</a><a href="https://shayannoorullah.tech">Portfolio</a></footer>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"><h2 id="dlgTitle"></h2><div id="dlgBody"></div><p class="err" id="dlgErr"></p><div class="row end"><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="primary" id="dlgOk">Save</button></div></form></dialog>
+
+<script src="data.js"></script>
+<script src="ems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
